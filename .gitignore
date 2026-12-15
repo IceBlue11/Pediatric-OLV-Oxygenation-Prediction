@@ -1,22 +1,16 @@
+data/
+*.xlsx
+*.xls
+*.xlsm
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.venv*/
+.venv/
 venv/
-.idea/
-.vscode/
-.env
-.env.*
+.ipynb_checkpoints/
 .DS_Store
-Thumbs.db
-*.zip
-*.pdf
-
-# Patient-level source data are never versioned.
-data/
-
-# Analysis runs may create patient-level out-of-fold predictions. Keep the
-# aggregate reference results, but never version these row-level outputs.
-results/**/*oof_predictions*.csv
+results/*
+!results/calibration_smooth.png
+!results/frozen_ridge_parameters.csv
+!results/sample_size.csv
+!results/table1.csv
+!results/third_revision_aggregate.json

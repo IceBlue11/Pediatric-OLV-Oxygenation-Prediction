@@ -86,7 +86,10 @@ def file_sha256(path: Path) -> str:
 
 
 def load_data(path: Path):
-    raw = pd.read_excel(path)
+    return prepare_data(pd.read_excel(path))
+
+
+def prepare_data(raw):
     required = [row[1] for row in FEATURE_DEFINITIONS] + [
         "Inspiratory Time (OLV-30min)", "RR (OLV-30min)", "Pplat (OLV-30min)", OUTCOME
     ]
